@@ -1,0 +1,56 @@
+<div class="container">
+  <h1>Gerenciamento de Usuários</h1>
+
+  <div class="mensagem" *ngIf="mensagem">
+    {{ mensagem }}
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" formControlName="nome" placeholder="Digite o nome"/>
+      <div class="erro" *ngIf="formulario.get('nome')?.invalid && formulario.get('nome')?.touched">
+        O nome é obrigatório.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="idade">Idade:</label>
+      <input type="number" id="idade" formControlName="idade" placeholder="Digite a idade"/>
+      <div class="erro" *ngIf="formulario.get('idade')?.invalid && formulario.get('idade')?.touched">
+        A idade deve ser um número maior que zero.
+      </div>
+    </div>
+
+    <div class="botoes">
+      <app-custom-button label="{{ editarModo ? 'Atualizar' : 'Cadastrar' }}" (clickEvent)="onSubmit()"></app-custom-button>
+      <button type="button" (click)="limparFormulario()" class="btn-limpar">Limpar</button>
+    </div>
+  </form>
+
+  <hr/>
+
+  <h2>Lista de Usuários</h2>
+  <table *ngIf="usuarios && usuarios.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.id }}</td>
+        <td>{{ usuario.nome }}</td>
+        <td>{{ usuario.idade }}</td>
+        <td>
+          <button (click)="onEditar(usuario)">Editar</button>
+          <button (click)="onDeletar(usuario.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="usuarios && usuarios.length === 0">Nenhum usuário cadastrado.</p>
+</div>
